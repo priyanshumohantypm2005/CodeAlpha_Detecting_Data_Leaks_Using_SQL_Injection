@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Secure Dual-Layer Login | Cloud DLP Platform{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="glass-card">
+        <div class="auth-header">
+            <div style="width: 50px; height: 50px; border-radius: 12px; background: rgba(0, 242, 254, 0.1); color: var(--primary-cyan); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 16px auto;">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h2 class="auth-title">Secure Authentication</h2>
+            <p style="color: var(--text-sub); font-size: 0.9rem;">Enter credentials and Layer-2 Capability Code</p>
+        </div>
+
+        <form action="{{ url_for('auth.login') }}" method="POST">
+            <div class="form-group">
+                <label class="form-label" for="identifier">Username or Email</label>
+                <div class="input-icon-group">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="identifier" name="identifier" class="form-control" placeholder="e.g. admin_sec or user@cyber.io" value="{{ identifier if identifier else '' }}" required autocomplete="off">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Account Password</label>
+                <div class="input-icon-group">
+                    <i class="fa-solid fa-key input-icon"></i>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••••••" required>
+                    <i class="fa-solid fa-eye password-toggle" data-target="password"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="capability_code">Capability Code (Layer-2 Verification)</label>
+                <div class="input-icon-group">
+                    <i class="fa-solid fa-shield-halved input-icon"></i>
+                    <input type="text" id="capability_code" name="capability_code" class="form-control" placeholder="e.g. SECURE2026 or ADMIN2026" required uppercase style="text-transform: uppercase;">
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-sub); margin-top:6px; display:flex; gap:6px; align-items:center;">
+                    <i class="fa-solid fa-circle-info" style="color:var(--primary-cyan);"></i> Valid Codes: <code class="code-snippet">SECURE2026</code>, <code class="code-snippet">ADMIN2026</code>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-cyber-primary" style="width: 100%; justify-content: center; margin-top: 10px; padding: 12px;">
+                <i class="fa-solid fa-shield-check"></i> Authenticate & Access System
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: var(--text-sub);">
+            Don't have a protected account? <a href="{{ url_for('auth.register') }}" style="color: var(--primary-cyan); text-decoration: none; font-weight: 600;">Register Here</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

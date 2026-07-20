@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}SQL Injection Attack Detection Simulator | CyberShield DLP{% endblock %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 20px auto;">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <div class="hero-badge" style="background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.3); color: var(--alert-red);">
+            <i class="fa-solid fa-bug"></i> LIVE PENETRATION & WAF EVALUATION SANDBOX
+        </div>
+        <h1 style="font-size: 2.2rem; font-weight: 800; background: linear-gradient(135deg, #fff, var(--primary-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            SQL Injection Attack Simulator
+        </h1>
+        <p style="color: var(--text-sub); font-size: 0.95rem; max-width: 700px; margin: 8px auto 0 auto;">
+            Test malicious SQL attack vectors against our Web Application Firewall (WAF) signatures 
+            and observe real-time payload blocking, severity scoring, and parameterized query execution.
+        </p>
+    </div>
+
+    <!-- Terminal Sandbox Card -->
+    <div class="terminal-window">
+        <div class="terminal-header">
+            <div class="terminal-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+            </div>
+            <div class="terminal-title">WAF_FIREWALL_EVALUATION_CONSOLE_v1.0</div>
+            <span id="simulatorStatusPill" class="badge badge-low">STATUS: READY</span>
+        </div>
+
+        <div class="terminal-body">
+            <label class="form-label" style="color: var(--primary-cyan);">Preset Malicious & Safe Test Payloads:</label>
+            <div class="preset-pills">
+                <button type="button" class="pill-btn" data-payload="admin' OR 1=1--">Tautology: admin' OR 1=1--</button>
+                <button type="button" class="pill-btn" data-payload="UNION SELECT 1, username, password_hash FROM users--">UNION Dump: UNION SELECT...</button>
+                <button type="button" class="pill-btn" data-payload="DROP TABLE users">Destructive: DROP TABLE users</button>
+                <button type="button" class="pill-btn" data-payload="WAITFOR DELAY '0:0:5'">Time Delay: WAITFOR DELAY '0:0:5'</button>
+                <button type="button" class="pill-btn" data-payload="SELECT * FROM information_schema.tables">Recon: information_schema</button>
+                <button type="button" class="pill-btn" data-payload="SELECT id, username FROM users WHERE id = 1">Benign: Safe Parameterized Query</button>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label class="form-label" for="simulatorQueryInput">Input SQL Payload Query:</label>
+                <textarea id="simulatorQueryInput" class="query-input-box" placeholder="Type or select a SQL injection payload query to test..."></textarea>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+                <span style="font-size:0.8rem; color:var(--text-sub);"><i class="fa-solid fa-shield-halved"></i> 12 Signature Regex Vectors Active</span>
+                <button type="button" id="btnExecuteSimulator" class="btn-cyber-primary">
+                    <i class="fa-solid fa-play"></i> Evaluate & Test Payload
+                </button>
+            </div>
+
+            <!-- Terminal Output Box -->
+            <div style="margin-top: 28px; border-top: 1px solid var(--border-light); padding-top: 20px;">
+                <div class="form-label" style="color:var(--text-sub);">WAF Detection Diagnostic Console Output:</div>
+                <div id="terminalOutputBox" style="background: rgba(0,0,0,0.5); border: 1px solid var(--border-light); border-radius: 8px; padding: 20px; font-family: var(--font-mono); font-size: 0.9rem; min-height: 140px;">
+                    <span style="color: var(--text-dim);">Select a payload above or enter a query string, then click 'Evaluate & Test Payload'.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/simulator.js') }}"></script>
+{% endblock %}

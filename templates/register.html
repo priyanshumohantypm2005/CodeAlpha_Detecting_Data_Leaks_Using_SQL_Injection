@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Secure User Registration | Cloud DLP Platform{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper" style="max-width: 520px;">
+    <div class="glass-card">
+        <div class="auth-header">
+            <div style="width: 50px; height: 50px; border-radius: 12px; background: rgba(139, 92, 246, 0.1); color: var(--purple-glow); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 16px auto;">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <h2 class="auth-title">Register Protected Account</h2>
+            <p style="color: var(--text-sub); font-size: 0.9rem;">Initialize account with AES-256 encryption & Capability Tier</p>
+        </div>
+
+        <form action="{{ url_for('auth.register') }}" method="POST">
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+                <div class="input-icon-group">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="e.g. sec_admin_01" value="{{ username if username else '' }}" required autocomplete="off">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Email Address (AES-256 Encrypted in DB)</label>
+                <div class="input-icon-group">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="e.g. analyst@cyber.org" value="{{ email if email else '' }}" required autocomplete="off">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password (Strong Security Policy)</label>
+                <div class="input-icon-group">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Min 8 chars, 1 Upper, 1 Special" required>
+                    <i class="fa-solid fa-eye password-toggle" data-target="password"></i>
+                </div>
+                <div class="strength-meter">
+                    <div id="strengthBar" class="strength-bar"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="capability_code">Capability Code (Layer-2 Verification)</label>
+                <div class="input-icon-group">
+                    <i class="fa-solid fa-key input-icon"></i>
+                    <input type="text" id="capability_code" name="capability_code" class="form-control" placeholder="SECURE2026 or ADMIN2026" required style="text-transform: uppercase;">
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-sub); margin-top:6px; display:flex; gap:6px; align-items:center;">
+                    <i class="fa-solid fa-shield" style="color:var(--shield-green);"></i> Valid Authorization Codes: <code class="code-snippet">SECURE2026</code>, <code class="code-snippet">ADMIN2026</code>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-cyber-primary" style="width: 100%; justify-content: center; margin-top: 10px; padding: 12px;">
+                <i class="fa-solid fa-shield-halved"></i> Initialize Encrypted Account
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: var(--text-sub);">
+            Already have an account? <a href="{{ url_for('auth.login') }}" style="color: var(--primary-cyan); text-decoration: none; font-weight: 600;">Login Here</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

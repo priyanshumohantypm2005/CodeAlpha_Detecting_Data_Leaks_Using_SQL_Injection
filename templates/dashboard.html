@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Security Operations Center Dashboard | Cloud DLP{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+    <div>
+        <h1 style="font-size: 2.2rem; font-weight: 800; background: linear-gradient(135deg, #fff, var(--primary-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Security Operations Center (SOC)
+        </h1>
+        <p style="color: var(--text-sub); font-size: 0.95rem;">
+            Real-time Threat Monitoring • Session User: <strong style="color:var(--primary-cyan);">{{ username }}</strong> • Tier: <span class="badge badge-medium">{{ tier }}</span>
+        </p>
+    </div>
+    
+    <div style="display:flex; gap:12px;">
+        <a href="{{ url_for('simulator.view_simulator') }}" class="btn-cyber-primary" style="font-size:0.85rem; padding:8px 16px;">
+            <i class="fa-solid fa-terminal"></i> Attack Simulator
+        </a>
+    </div>
+</div>
+
+<!-- Summary Metric Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+        <div>
+            <div id="statTotalUsers" class="stat-number">0</div>
+            <div class="stat-label">Total Users</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon" style="color:var(--alert-red); background:rgba(239,68,68,0.1);"><i class="fa-solid fa-ban"></i></div>
+        <div>
+            <div id="statTotalBlocked" class="stat-number">0</div>
+            <div class="stat-label">Blocked SQLi Attacks</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon" style="color:var(--warning-amber); background:rgba(245,158,11,0.1);"><i class="fa-solid fa-shield-cat"></i></div>
+        <div>
+            <div id="statTodayAttacks" class="stat-number">0</div>
+            <div class="stat-label">Today's Attacks</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon" style="color:var(--shield-green); background:rgba(16,185,129,0.1);"><i class="fa-solid fa-key"></i></div>
+        <div>
+            <div id="statCapabilityUsers" class="stat-number">0</div>
+            <div class="stat-label">Capability Code Verified</div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart Visualizations -->
+<div class="dashboard-grid">
+    <div class="col-8">
+        <div class="glass-card">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; color: var(--text-main); display:flex; align-items:center; gap:8px;">
+                <i class="fa-solid fa-chart-line" style="color:var(--primary-cyan);"></i> Attack Incident Timeline (Last 7 Days)
+            </h3>
+            <div style="height: 260px; position: relative;">
+                <canvas id="timelineChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-4">
+        <div class="glass-card">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; color: var(--text-main); display:flex; align-items:center; gap:8px;">
+                <i class="fa-solid fa-chart-pie" style="color:var(--purple-glow);"></i> Threat Severity Distribution
+            </h3>
+            <div style="height: 260px; position: relative;">
+                <canvas id="severityChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Security Incident Logs Section -->
+<div class="glass-card" style="margin-top: 30px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom: 20px;">
+        <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-main); display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-list-check" style="color:var(--primary-cyan);"></i> Real-Time Security Logs
+        </h3>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <input type="text" id="logSearchInput" class="form-control" placeholder="Search IP, Attack Type..." style="width: 220px; padding: 8px 12px 8px 36px;">
+            
+            <select id="severityFilterSelect" class="form-control" style="width: 140px; padding: 8px 12px;">
+                <option value="ALL">All Severities</option>
+                <option value="CRITICAL">CRITICAL</option>
+                <option value="HIGH">HIGH</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="LOW">LOW</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="cyber-table">
+            <thead>
+                <tr>
+                    <th>Log ID</th>
+                    <th>Severity</th>
+                    <th>Attack Vector</th>
+                    <th>IP Address</th>
+                    <th>Attempted Input Payload</th>
+                    <th>WAF Action</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody id="logsTableBody">
+                <tr><td colspan="7" style="text-align:center; color:var(--text-sub); padding:20px;">Loading security incident logs...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="logsPagination" style="display:flex; gap:8px; justify-content:center; margin-top: 20px;"></div>
+</div>
+
+<!-- Data Leakage Prevention Vault Comparison View -->
+<div class="glass-card" style="margin-top: 30px;">
+    <div style="margin-bottom: 16px;">
+        <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--shield-green); display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-vault"></i> Data Leakage Prevention Vault (AES-256 Storage Proof)
+        </h3>
+        <p style="color:var(--text-sub); font-size:0.88rem; margin-top:4px;">
+            Demonstrates how sensitive user records remain fully protected in raw database storage even if an attacker extracts SQLite tables.
+        </p>
+    </div>
+
+    <div class="table-responsive">
+        <table class="cyber-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Raw SQLite Encrypted Email (AES-256)</th>
+                    <th>Decrypted View (Session Authorized)</th>
+                    <th>Capability Access Tier</th>
+                </tr>
+            </thead>
+            <tbody id="vaultTableBody">
+                <tr><td colspan="4" style="text-align:center; color:var(--text-sub); padding:20px;">Loading vault encryption status...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

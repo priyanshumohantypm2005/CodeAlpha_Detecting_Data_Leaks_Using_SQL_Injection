@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Architecture & Security Stack | Cloud DLP System{% endblock %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 40px auto;">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1 style="font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, #fff, var(--primary-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            System Architecture & Defense Mechanics
+        </h1>
+        <p style="color: var(--text-sub); font-size: 1.1rem; margin-top: 10px;">
+            Detailed technical overview of the 4-layer defense in depth model protecting sensitive data.
+        </p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 28px;">
+        <h3 style="color: var(--primary-cyan); font-size: 1.3rem; margin-bottom: 12px;"><i class="fa-solid fa-layer-group"></i> 4-Layer Security Hierarchy</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px;">
+            <div style="padding: 16px; background: rgba(0, 242, 254, 0.05); border-left: 4px solid var(--primary-cyan); border-radius: 4px;">
+                <h4 style="color: var(--text-main); font-weight: 700;">Layer 1: Salted Bcrypt Password Hashing</h4>
+                <p style="color: var(--text-sub); font-size: 0.9rem;">Passwords are salted and hashed using 12 rounds of bcrypt before database write operations.</p>
+            </div>
+
+            <div style="padding: 16px; background: rgba(139, 92, 246, 0.05); border-left: 4px solid var(--purple-glow); border-radius: 4px;">
+                <h4 style="color: var(--text-main); font-weight: 700;">Layer 2: Capability Code Authorization</h4>
+                <p style="color: var(--text-sub); font-size: 0.9rem;">Requires valid Tier Capability Codes (e.g. SECURE2026, ADMIN2026) to complete registration and login.</p>
+            </div>
+
+            <div style="padding: 16px; background: rgba(16, 185, 129, 0.05); border-left: 4px solid var(--shield-green); border-radius: 4px;">
+                <h4 style="color: var(--text-main); font-weight: 700;">Layer 3: AES-256 Data Encryption</h4>
+                <p style="color: var(--text-sub); font-size: 0.9rem;">Personal identifiers (Email, Capability Keys) are encrypted using AES-256-CBC with dynamic random IVs to prevent data leakage.</p>
+            </div>
+
+            <div style="padding: 16px; background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--warning-amber); border-radius: 4px;">
+                <h4 style="color: var(--text-main); font-weight: 700;">Layer 4: Parameterized SQL Execution</h4>
+                <p style="color: var(--text-sub); font-size: 0.9rem;">Zero string concatenation is used in database queries. Parameter binding ensures complete immunity against SQL injection.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card">
+        <h3 style="color: var(--primary-cyan); font-size: 1.3rem; margin-bottom: 12px;"><i class="fa-solid fa-cloud-arrow-up"></i> Cloud Readiness & Deployment Targets</h3>
+        <p style="color: var(--text-sub); font-size: 0.95rem; margin-bottom: 16px;">
+            The application is packaged with environment variable support (`python-dotenv`) and zero hardcoded secrets, rendering it ready for deployment on platforms including:
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+            <div style="padding: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-light); border-radius: 8px; text-align: center; font-weight: 600;">
+                <i class="fa-solid fa-server" style="color: var(--primary-cyan);"></i> Render
+            </div>
+            <div style="padding: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-light); border-radius: 8px; text-align: center; font-weight: 600;">
+                <i class="fa-solid fa-train-subway" style="color: var(--purple-glow);"></i> Railway
+            </div>
+            <div style="padding: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-light); border-radius: 8px; text-align: center; font-weight: 600;">
+                <i class="fa-brands fa-aws" style="color: var(--warning-amber);"></i> AWS EC2
+            </div>
+            <div style="padding: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-light); border-radius: 8px; text-align: center; font-weight: 600;">
+                <i class="fa-brands fa-microsoft" style="color: var(--primary-blue);"></i> Azure App Service
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

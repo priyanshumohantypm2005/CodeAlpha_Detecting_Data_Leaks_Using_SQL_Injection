@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cloud Security Platform | SQLi Detection & DLP{% endblock %}</title>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Cyber SaaS Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <!-- Cyber Background Visual FX -->
+    <div class="cyber-grid-bg"></div>
+    <div class="cyber-glow-orb glow-orb-top"></div>
+    <div class="cyber-glow-orb glow-orb-bottom"></div>
+
+    <!-- Sticky Glass Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="{{ url_for('main.index') }}" class="brand-logo">
+                <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <span>CYBER<span style="color:var(--primary-cyan);">SHIELD</span> DLP</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="{{ url_for('main.index') }}" class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="{{ url_for('simulator.view_simulator') }}" class="nav-link {% if request.endpoint == 'simulator.view_simulator' %}active{% endif %}"><i class="fa-solid fa-terminal"></i> Attack Simulator</a></li>
+                <li><a href="{{ url_for('main.about') }}" class="nav-link {% if request.endpoint == 'main.about' %}active{% endif %}"><i class="fa-solid fa-diagram-project"></i> Architecture</a></li>
+                
+                {% if session.get('user_id') %}
+                    <li><a href="{{ url_for('dashboard.view_dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard.view_dashboard' %}active{% endif %}"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="{{ url_for('auth.logout') }}" class="btn-cyber-outline" style="padding:6px 14px; font-size:0.85rem;"><i class="fa-solid fa-right-from-bracket"></i> Logout ({{ session.get('username') }})</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('auth.login') }}" class="nav-link"><i class="fa-solid fa-lock"></i> Login</a></li>
+                    <li><a href="{{ url_for('auth.register') }}" class="btn-cyber-primary"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container Content -->
+    <main style="flex: 1;">
+        <div class="container" style="margin-top: 24px;">
+            <!-- Flash Message Alerts -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible">
+                            <i class="fa-solid {% if category == 'danger' %}fa-triangle-exclamation{% elif category == 'success' %}fa-circle-check{% else %}fa-circle-info{% endif %}"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Modern Cyber SaaS Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 SQL Injection Detection & Data Leak Prevention System. Enterprise Cloud Security Platform.</p>
+            <p style="font-size: 0.8rem; margin-top: 6px; color: var(--text-sub);">
+                Built with Python Flask • AES-256 GCM • Bcrypt • SQLite Parameterized Statements • Dual-Layer Capability Code Auth
+            </p>
+        </div>
+    </footer>
+
+    <!-- Global Javascript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

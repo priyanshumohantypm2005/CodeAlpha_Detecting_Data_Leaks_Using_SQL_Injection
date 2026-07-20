@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Enterprise SQLi Detection & Data Leak Prevention Platform{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-badge">
+        <i class="fa-solid fa-bolt"></i> REAL-TIME CLOUD WAF & DATA LEAK PREVENTION
+    </div>
+    
+    <h1 class="hero-title">SQL Injection Detection &<br>Data Leak Prevention System</h1>
+    
+    <p class="hero-subtitle">
+        Enterprise-grade cyber security platform engineered to detect SQL Injection attack vectors in real time, 
+        encrypt sensitive records with AES-256, and enforce double-layer Capability Code authentication.
+    </p>
+
+    <div class="hero-cta">
+        <a href="{{ url_for('simulator.view_simulator') }}" class="btn-cyber-primary">
+            <i class="fa-solid fa-terminal"></i> Launch Attack Simulator
+        </a>
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard.view_dashboard') }}" class="btn-cyber-outline">
+                <i class="fa-solid fa-chart-pie"></i> View Security Dashboard
+            </a>
+        {% else %}
+            <a href="{{ url_for('auth.register') }}" class="btn-cyber-outline">
+                <i class="fa-solid fa-shield-cat"></i> Create Protected Account
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- Animated Shield Icon -->
+    <div class="shield-wrapper">
+        <div class="shield-pulse"></div>
+        <div class="shield-icon"><i class="fa-solid fa-shield-virus"></i></div>
+    </div>
+</section>
+
+<!-- Live Security Counter Row -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+        <div>
+            <div class="stat-number counter" data-target="{{ stats.total_users }}">0</div>
+            <div class="stat-label">Protected User Accounts</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="color:var(--alert-red); background:rgba(239,68,68,0.1);"><i class="fa-solid fa-shield-xmark"></i></div>
+        <div>
+            <div class="stat-number counter" data-target="{{ stats.total_blocked_attacks }}">0</div>
+            <div class="stat-label">Blocked SQLi Attacks</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="color:var(--warning-amber); background:rgba(245,158,11,0.1);"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        <div>
+            <div class="stat-number counter" data-target="{{ stats.today_attacks }}">0</div>
+            <div class="stat-label">Today's Threat Interceptions</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="color:var(--shield-green); background:rgba(16,185,129,0.1);"><i class="fa-solid fa-key"></i></div>
+        <div>
+            <div class="stat-number counter" data-target="{{ stats.capability_users }}">0</div>
+            <div class="stat-label">Layer-2 Verified Keys</div>
+        </div>
+    </div>
+</div>
+
+<!-- Architecture & Capabilities Cards -->
+<div style="margin: 60px 0;">
+    <h2 style="font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 36px; background: linear-gradient(135deg, #fff, var(--primary-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Multi-Layer Cyber Security Architecture
+    </h2>
+
+    <div class="dashboard-grid">
+        <div class="col-6">
+            <div class="glass-card" style="height: 100%;">
+                <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+                    <div style="width:42px; height:42px; border-radius:10px; background:rgba(0,242,254,0.15); color:var(--primary-cyan); display:flex; align-items:center; justify-content:center; font-size:1.3rem;">
+                        <i class="fa-solid fa-filter-circle-xmark"></i>
+                    </div>
+                    <h3 style="font-size:1.2rem; font-weight:700;">SQL Injection Detection WAF</h3>
+                </div>
+                <p style="color:var(--text-sub); font-size:0.95rem;">
+                    Scans incoming payload data for dangerous SQL patterns including tautologies (<code class="code-snippet">OR 1=1</code>), 
+                    UNION SELECT dumps, comment truncations (<code class="code-snippet">--</code>, <code class="code-snippet">#</code>), and time-delay blind vectors. 
+                    Blocked attempts write instant audit events to <code class="code-snippet">security_logs</code>.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="glass-card" style="height: 100%;">
+                <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+                    <div style="width:42px; height:42px; border-radius:10px; background:rgba(139,92,246,0.15); color:var(--purple-glow); display:flex; align-items:center; justify-content:center; font-size:1.3rem;">
+                        <i class="fa-solid fa-lock-hashtag"></i>
+                    </div>
+                    <h3 style="font-size:1.2rem; font-weight:700;">Double-Layer Capability Code Auth</h3>
+                </div>
+                <p style="color:var(--text-sub); font-size:0.95rem;">
+                    Combines salted <code class="code-snippet">bcrypt</code> password hashing (Layer 1) with whitelisted 
+                    Capability Codes such as <code class="code-snippet">SECURE2026</code> and <code class="code-snippet">ADMIN2026</code> (Layer 2) 
+                    to strictly gate system access.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="glass-card" style="height: 100%;">
+                <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+                    <div style="width:42px; height:42px; border-radius:10px; background:rgba(16,185,129,0.15); color:var(--shield-green); display:flex; align-items:center; justify-content:center; font-size:1.3rem;">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <h3 style="font-size:1.2rem; font-weight:700;">AES-256 Field Level Encryption</h3>
+                </div>
+                <p style="color:var(--text-sub); font-size:0.95rem;">
+                    Sensitive user information (Email, Capability Keys) is encrypted via AES-256-CBC before storage. 
+                    Even in the event of raw database extraction, zero plaintext credentials or sensitive data are leaked.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="glass-card" style="height: 100%;">
+                <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+                    <div style="width:42px; height:42px; border-radius:10px; background:rgba(245,158,11,0.15); color:var(--warning-amber); display:flex; align-items:center; justify-content:center; font-size:1.3rem;">
+                        <i class="fa-solid fa-diagram-next"></i>
+                    </div>
+                    <h3 style="font-size:1.2rem; font-weight:700;">Parameterized SQL Query Engine</h3>
+                </div>
+                <p style="color:var(--text-sub); font-size:0.95rem;">
+                    All internal database queries utilize prepared statements with strict parameter binding (<code class="code-snippet">?</code>). 
+                    No dynamic SQL string concatenation is ever performed.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
